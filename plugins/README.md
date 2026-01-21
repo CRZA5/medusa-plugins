@@ -1,5 +1,5 @@
 <p align="center" style="margin-top: 4rem">
-  <img src="../assets/logo.png" alt="Medusa-plugins logo" width="200" height="auto" />
+  <img src="https://raw.githubusercontent.com/CRZA5/medusa-plugins/refs/heads/master/assets/logo.png" alt="Medusa-plugins logo" width="200" height="auto" />
 </p>
 <h1 align="center">CRZA medusa-plugins</h1>
 
