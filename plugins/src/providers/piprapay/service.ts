@@ -93,7 +93,7 @@ export default class PipraPayProviderService extends AbstractPaymentProvider<Opt
 			cancel_url: clientCancelUrl,
 			webhook_url: `${this.options_.backendUrl}/hooks/payment/piprapay_piprapay`,
 			return_type: 'GET',
-			currency: 'bdt',
+			currency: currency_code,
 		};
 
 		try {
