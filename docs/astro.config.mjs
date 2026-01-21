@@ -23,6 +23,7 @@ export default defineConfig({
           items: [
             { label: "Installation", slug: "guides/installation" },
             { label: "PipraPay", slug: "guides/piprapay" },
+            { label: "Steadfast", slug: "guides/steadfast" },
           ],
         },
       ],

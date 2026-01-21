@@ -1,0 +1,46 @@
+---
+title: Steadfast Fulfillment Provider
+description: Guide to set up and use the Steadfast fulfillment provider in Medusa.
+---
+
+The **Steadfast Fulfillment Provider** integrates [Steadfast](https://steadfast.com.bd/) courier services with your Medusa store, allowing for automated order fulfillment and tracking.
+
+## Configuration
+
+You need to register the provider in your `medusa-config.js` file.
+
+```js title="medusa-config.js"
+module.exports = defineConfig({
+  // ...
+  modules: [
+    {
+      resolve: "@medusajs/medusa/fulfillment",
+      options: {
+        providers: [
+          {
+            resolve: "@crza69/medusa-plugins/providers/steadfast",
+            id: "steadfast",
+            options: {
+              apiKey: process.env.STEADFAST_API_KEY,
+              secretKey: process.env.STEADFAST_SECRET_KEY,
+            },
+          },
+        ],
+      },
+    },
+  ],
+});
+```
+
+## Environment Variables
+
+Make sure to add the following environment variables to your `.env` file:
+
+```bash
+STEADFAST_API_KEY=<your_api_key>
+STEADFAST_SECRET_KEY=<your_secret_key>
+```
+
+## Features
+
+- **Order Creation**: Automatically creates an order in the Steadfast system when fulfillment is created in Medusa.
