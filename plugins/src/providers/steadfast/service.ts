@@ -106,8 +106,6 @@ class SteadfastFulfillmentProviderService extends AbstractFulfillmentProviderSer
 			}
 		}
 
-		// parse and validate amount
-
 		if (!shippingAddress) {
 			throw new Error('Shipping address is missing');
 		}
