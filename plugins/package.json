@@ -1,6 +1,6 @@
 {
 	"name": "@crza69/medusa-plugins",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "A collection of useful plugins for Medusa e-commerce engine.",
 	"author": "Amal Zacharia (https://github.com/crza5) <contact@crza.dev>",
 	"license": "MIT",
