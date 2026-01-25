@@ -88,6 +88,26 @@ class SteadfastFulfillmentProviderService extends AbstractFulfillmentProviderSer
 
 		const shippingAddress = order.shipping_address;
 
+		const isCod = order.metadata?.is_cod == true || order.metadata?.is_cod == 'true';
+
+		let codAmount = 0;
+
+		if (isCod) {
+			const rawAmount = order.metadata?.cod_amount;
+
+			if (rawAmount == null) {
+				throw new Error('COD amount is missing');
+			}
+
+			codAmount = Number(rawAmount);
+
+			if (Number.isNaN(codAmount) || codAmount <= 0) {
+				throw new Error('Invalid COD amount');
+			}
+		}
+
+		// parse and validate amount
+
 		if (!shippingAddress) {
 			throw new Error('Shipping address is missing');
 		}
@@ -104,8 +124,6 @@ class SteadfastFulfillmentProviderService extends AbstractFulfillmentProviderSer
 			.filter(Boolean)
 			.join(', ');
 
-		const codAmount = order.total || 0;
-
 		const invoiceId = order.display_id ? `${order.display_id}` : order.id!;
 
 		try {
@@ -114,8 +132,8 @@ class SteadfastFulfillmentProviderService extends AbstractFulfillmentProviderSer
 				recipient_name: recipientName,
 				recipient_address: recipientAddress,
 				recipient_phone: recipientPhone,
-				cod_amount: Number(codAmount),
 				note: 'Medusa Fulfillment',
+				cod_amount: codAmount,
 			});
 
 			this.logger_.info(`[Steadfast] Order created: ${JSON.stringify(response)}`);
